@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title id="blogPageTitle">Evara Journal — Event Inspirations &amp; Stories</title>
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('evaraDemoTheme');
+        if (!t && window.name && window.name.indexOf('EVARA_THEME:') === 0) t = window.name.slice(12);
+        if (t && t !== 'champagne') document.documentElement.setAttribute('data-theme', t);
+      } catch (_) {}
+    })();
+  </script>
   <meta name="description" content="Editorial guides, luxury design trends, and behind-the-scenes insights by Evara Events." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,7 +34,83 @@
       --radius-pill:   50px;
       --radius-card:   20px;
       --transition:    0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
+      --gold-light:    #EBD9B8;
+      --accent-soft:   rgba(197, 160, 89, 0.12);
+      --border-soft:   rgba(197, 160, 89, 0.28);
+      --nav-bg:        rgba(250, 248, 245, 0.95);
+      --footer-bg:     #1F1610;
     }
+    [data-theme="emerald"] {
+      --bg-primary: #F4FAF7; --bg-secondary: #E8F3EE; --bg-card: #FFFFFF; --beige: #D5E8DF;
+      --gold: #16795A; --gold-dark: #0D543D; --gold-light: #BCE3D3; --accent-soft: rgba(22, 121, 90, 0.11);
+      --text-dark: #0E261E; --text-medium: #36574B; --text-light: #678579;
+      --nav-bg: rgba(244, 250, 247, 0.95); --footer-bg: #0B211A; --border-soft: rgba(22, 121, 90, 0.26);
+    }
+    [data-theme="sapphire"] {
+      --bg-primary: #F4F7FC; --bg-secondary: #EAEFF9; --bg-card: #FFFFFF; --beige: #D8E2F4;
+      --gold: #2954D6; --gold-dark: #1B3A9E; --gold-light: #C2D3FA; --accent-soft: rgba(41, 84, 214, 0.11);
+      --text-dark: #101A36; --text-medium: #3A486B; --text-light: #6B7A9E;
+      --nav-bg: rgba(244, 247, 252, 0.95); --footer-bg: #0D152E; --border-soft: rgba(41, 84, 214, 0.25);
+    }
+    [data-theme="rosewood"] {
+      --bg-primary: #FDF6F8; --bg-secondary: #F8EBEF; --bg-card: #FFFFFF; --beige: #F0D8E0;
+      --gold: #B84467; --gold-dark: #8C2B49; --gold-light: #F2C4D2; --accent-soft: rgba(184, 68, 103, 0.11);
+      --text-dark: #2C121B; --text-medium: #5E3845; --text-light: #8F6875;
+      --nav-bg: rgba(253, 246, 248, 0.95); --footer-bg: #260F17; --border-soft: rgba(184, 68, 103, 0.26);
+    }
+    [data-theme="terracotta"] {
+      --bg-primary: #FDF7F2; --bg-secondary: #F7ECE3; --bg-card: #FFFFFF; --beige: #EEDACD;
+      --gold: #C8562E; --gold-dark: #983A19; --gold-light: #F4C8B4; --accent-soft: rgba(200, 86, 46, 0.11);
+      --text-dark: #2B160E; --text-medium: #5E3E32; --text-light: #8D6D60;
+      --nav-bg: rgba(253, 247, 242, 0.95); --footer-bg: #24120B; --border-soft: rgba(200, 86, 46, 0.26);
+    }
+    [data-theme="amethyst"] {
+      --bg-primary: #F8F5FC; --bg-secondary: #EFE9F8; --bg-card: #FFFFFF; --beige: #E2D7F3;
+      --gold: #6F3BC2; --gold-dark: #4F2396; --gold-light: #D5C0F7; --accent-soft: rgba(111, 59, 194, 0.11);
+      --text-dark: #1E1033; --text-medium: #4A3966; --text-light: #7B6B96;
+      --nav-bg: rgba(248, 245, 252, 0.95); --footer-bg: #180C2B; --border-soft: rgba(111, 59, 194, 0.26);
+    }
+    [data-theme="obsidian"] {
+      --bg-primary: #111015; --bg-secondary: #181620; --bg-card: #1F1D29; --beige: #2C2938;
+      --gold: #E2B857; --gold-dark: #C59632; --gold-light: #4B3E22; --accent-soft: rgba(226, 184, 87, 0.14);
+      --text-dark: #F7F3EA; --text-medium: #CFC8BA; --text-light: #968E80;
+      --nav-bg: rgba(17, 16, 21, 0.95); --footer-bg: #0A090D;
+      --shadow-subtle: 0 8px 28px rgba(0, 0, 0, 0.35); --shadow-hover: 0 18px 45px rgba(0, 0, 0, 0.55);
+      --border-soft: rgba(226, 184, 87, 0.28);
+    }
+
+    /* TOP DEMO COLOR BAR */
+    #demoColorBar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1150; height: 44px;
+      background: #141118; color: #F8F5EE; border-bottom: 1px solid rgba(255,255,255,0.12);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 1.4rem; gap: 1rem;
+    }
+    .demo-bar-left { display: flex; align-items: center; gap: .75rem; flex-shrink: 0; }
+    .demo-badge {
+      display: inline-flex; align-items: center; gap: .4rem; padding: .22rem .72rem; border-radius: 50px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #FFF;
+      font-size: .65rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+    }
+    .demo-bar-label { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,0.72); white-space: nowrap; }
+    .color-swatches-wrap { display: flex; align-items: center; gap: .45rem; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }
+    .color-swatches-wrap::-webkit-scrollbar { display: none; }
+    .color-swatch-btn {
+      display: inline-flex; align-items: center; gap: .45rem; padding: .28rem .72rem .28rem .38rem;
+      border-radius: 50px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.85); font-size: .7rem; font-weight: 500; white-space: nowrap; transition: all .25s ease;
+    }
+    .color-swatch-btn:hover { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.4); }
+    .color-swatch-btn.active { background: rgba(255,255,255,0.96); color: #141118; border-color: #FFF; font-weight: 600; }
+    .swatch-dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.75); flex-shrink: 0; }
+    .color-swatch-btn.active .swatch-dot { border-color: rgba(20,17,24,0.35); }
+    #themeToast {
+      position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 1200; background: var(--bg-card); color: var(--text-dark);
+      border: 1px solid var(--border-soft); border-left: 4px solid var(--gold); padding: .75rem 1.25rem;
+      border-radius: 14px; box-shadow: var(--shadow-hover); font-size: .84rem; font-weight: 500;
+      display: flex; align-items: center; gap: .6rem; opacity: 0; transform: translateY(16px); pointer-events: none; transition: all .35s ease;
+    }
+    #themeToast.show { opacity: 1; transform: translateY(0); }
+    @media (max-width: 768px) { #demoColorBar { padding: 0 .8rem; gap: .6rem; } .demo-bar-label { display: none; } }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; font-size: 16px; }
     body {
@@ -78,10 +163,10 @@
     /* Navbar */
     #navbar {
       position: fixed;
-      top: 0; left: 0; right: 0;
+      top: 44px; left: 0; right: 0;
       z-index: 1000;
-      padding: 1.1rem 0;
-      background: rgba(250, 248, 245, 0.95);
+      padding: 1.05rem 0;
+      background: var(--nav-bg);
       backdrop-filter: blur(16px);
       box-shadow: 0 2px 20px var(--shadow-subtle);
     }
@@ -279,8 +364,8 @@
 
     /* Footer */
     footer {
-      background: var(--text-dark);
-      color: rgba(255, 255, 255, 0.6);
+      background: var(--footer-bg);
+      color: rgba(255, 255, 255, 0.65);
       padding: 4rem 0 2rem;
       text-align: center;
     }
@@ -463,6 +548,38 @@
   </style>
 </head>
 <body>
+
+  <!-- TOP DEMO COLOR OPTIONS BAR -->
+  <div id="demoColorBar" role="region" aria-label="Demo Theme Color Options">
+    <div class="demo-bar-left">
+      <span class="demo-badge">✦ Live Demo Model</span>
+      <span class="demo-bar-label">Color Options:</span>
+    </div>
+    <div class="color-swatches-wrap" id="colorSwatches">
+      <button type="button" class="color-swatch-btn active" data-theme-set="champagne" data-label="Champagne Gold">
+        <span class="swatch-dot" style="background: linear-gradient(135deg, #C5A059, #FAF8F5);"></span>Champagne
+      </button>
+      <button type="button" class="color-swatch-btn" data-theme-set="emerald" data-label="Royal Emerald">
+        <span class="swatch-dot" style="background: linear-gradient(135deg, #16795A, #BCE3D3);"></span>Emerald
+      </button>
+      <button type="button" class="color-swatch-btn" data-theme-set="sapphire" data-label="Midnight Sapphire">
+        <span class="swatch-dot" style="background: linear-gradient(135deg, #2954D6, #C2D3FA);"></span>Sapphire
+      </button>
+      <button type="button" class="color-swatch-btn" data-theme-set="rosewood" data-label="Rosewood Blush">
+        <span class="swatch-dot" style="background: linear-gradient(135deg, #B84467, #F2C4D2);"></span>Rosewood
+      </button>
+      <button type="button" class="color-swatch-btn" data-theme-set="terracotta" data-label="Terracotta Sunset">
+        <span class="swatch-dot" style="background: linear-gradient(135deg, #C8562E, #F4C8B4);"></span>Terracotta
+      </button>
+      <button type="button" class="color-swatch-btn" data-theme-set="amethyst" data-label="Royal Amethyst">
+        <span class="swatch-dot" style="background: linear-gradient(135deg, #6F3BC2, #D5C0F7);"></span>Amethyst
+      </button>
+      <button type="button" class="color-swatch-btn" data-theme-set="obsidian" data-label="Obsidian Gala (Dark)">
+        <span class="swatch-dot" style="background: linear-gradient(135deg, #E2B857, #111015);"></span>Obsidian Dark
+      </button>
+    </div>
+  </div>
+  <div id="themeToast" role="status" aria-live="polite"><span>✦</span><span id="themeToastText">Theme updated</span></div>
 
   <!-- MOBILE MENU OVERLAY -->
   <div class="mobile-overlay" id="mobileOverlay"></div>
@@ -754,6 +871,36 @@
     document.querySelectorAll('.mobile-menu a').forEach(link => {
       link.addEventListener('click', closeMobileDrawer);
     });
+  </script>
+  <script>
+    (function(){
+      const swatchBtns = document.querySelectorAll('.color-swatch-btn[data-theme-set]');
+      const themeToast = document.getElementById('themeToast');
+      const themeToastText = document.getElementById('themeToastText');
+      let toastTimer = null;
+
+      function applyDemoTheme(themeName, label, showNotice) {
+        if (themeName === 'champagne') document.documentElement.removeAttribute('data-theme');
+        else document.documentElement.setAttribute('data-theme', themeName);
+        swatchBtns.forEach(b => b.classList.toggle('active', b.dataset.themeSet === themeName));
+        try { localStorage.setItem('evaraDemoTheme', themeName); } catch (_) {}
+        try { window.name = 'EVARA_THEME:' + themeName; } catch (_) {}
+        if (showNotice && themeToast && themeToastText) {
+          themeToastText.textContent = 'Switched to ' + label + ' Palette';
+          themeToast.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => themeToast.classList.remove('show'), 2200);
+        }
+      }
+      swatchBtns.forEach(btn => btn.addEventListener('click', () => applyDemoTheme(btn.dataset.themeSet, btn.dataset.label, true)));
+      let saved = null;
+      try { saved = localStorage.getItem('evaraDemoTheme'); } catch (_) {}
+      if (!saved && window.name && window.name.indexOf('EVARA_THEME:') === 0) saved = window.name.slice(12);
+      if (saved) {
+        const match = document.querySelector(`.color-swatch-btn[data-theme-set="${saved}"]`);
+        if (match) applyDemoTheme(saved, match.dataset.label, false);
+      }
+    })();
   </script>
 </body>
 </html>
