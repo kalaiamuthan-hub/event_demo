@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Evara Events — Creating Moments. Crafting Memories.</title>
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('evaraDemoTheme');
+        if (!t && window.name && window.name.indexOf('EVARA_THEME:') === 0) t = window.name.slice(12);
+        if (t && t !== 'champagne') document.documentElement.setAttribute('data-theme', t);
+      } catch (_) {}
+    })();
+  </script>
   <meta name="description" content="Evara Events — Premium bespoke event management agency specializing in luxury weddings, milestone birthdays, corporate galas, and private celebrations." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,25 +22,302 @@
        COLOR PALETTE, TYPOGRAPHY & DESIGN SYSTEM
     ============================================================ */
     :root {
-      --bg-primary:    #FAF8F5;
-      --bg-secondary:  #F4EFEB;
-      --bg-card:       #FFFFFF;
-      --beige:         #EADFD5;
-      --gold:          #C5A059;
-      --gold-dark:     #9E7B35;
-      --gold-light:    #EBD9B8;
-      --text-dark:     #241A12;
-      --text-medium:   #5C4D40;
-      --text-light:    #8E7E72;
-      --white:         #FFFFFF;
-      --shadow-subtle: 0 6px 24px rgba(36, 26, 18, 0.06);
-      --shadow-hover:  0 18px 45px rgba(36, 26, 18, 0.12);
-      --shadow-gold:   0 10px 30px rgba(197, 160, 89, 0.38);
-      --border-soft:   rgba(197, 160, 89, 0.28);
-      --radius-pill:   50px;
-      --radius-card:   20px;
-      --radius-input:  14px;
-      --transition:    0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
+      --bg-primary:      #FAF8F5;
+      --bg-secondary:    #F4EFEB;
+      --bg-card:         #FFFFFF;
+      --beige:           #EADFD5;
+      --gold:            #C5A059;
+      --gold-dark:       #9E7B35;
+      --gold-light:      #EBD9B8;
+      --accent-soft:     rgba(197, 160, 89, 0.12);
+      --text-dark:       #241A12;
+      --text-medium:     #5C4D40;
+      --text-light:      #8E7E72;
+      --white:           #FFFFFF;
+      --nav-bg:          rgba(250, 248, 245, 0.92);
+      --nav-scrolled-bg: rgba(255, 255, 255, 0.97);
+      --hero-bg:         radial-gradient(circle at 80% 20%, rgba(235, 217, 184, 0.55) 0%, transparent 52%),
+                         radial-gradient(circle at 12% 85%, rgba(197, 160, 89, 0.14) 0%, transparent 45%),
+                         linear-gradient(135deg, #FAF7F2 0%, #F5EFEB 50%, #EFE5D9 100%);
+      --hero-glow-color: rgba(197, 160, 89, 0.18);
+      --footer-bg:       #1F1610;
+      --shadow-subtle:   0 6px 24px rgba(36, 26, 18, 0.06);
+      --shadow-hover:    0 18px 45px rgba(36, 26, 18, 0.12);
+      --shadow-gold:     0 10px 30px rgba(197, 160, 89, 0.38);
+      --border-soft:     rgba(197, 160, 89, 0.28);
+      --radius-pill:     50px;
+      --radius-card:     20px;
+      --radius-input:    14px;
+      --transition:      0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    /* CURATED DEMO COLOR THEMES */
+    [data-theme="emerald"] {
+      --bg-primary:      #F4FAF7;
+      --bg-secondary:    #E8F3EE;
+      --bg-card:         #FFFFFF;
+      --beige:           #D5E8DF;
+      --gold:            #16795A;
+      --gold-dark:       #0D543D;
+      --gold-light:      #BCE3D3;
+      --accent-soft:     rgba(22, 121, 90, 0.11);
+      --text-dark:       #0E261E;
+      --text-medium:     #36574B;
+      --text-light:      #678579;
+      --nav-bg:          rgba(244, 250, 247, 0.92);
+      --nav-scrolled-bg: rgba(255, 255, 255, 0.97);
+      --hero-bg:         radial-gradient(circle at 80% 20%, rgba(188, 227, 211, 0.55) 0%, transparent 52%),
+                         radial-gradient(circle at 12% 85%, rgba(212, 175, 55, 0.14) 0%, transparent 45%),
+                         linear-gradient(135deg, #F4FAF7 0%, #E8F4EE 50%, #DCF0E6 100%);
+      --hero-glow-color: rgba(22, 121, 90, 0.18);
+      --footer-bg:       #0B211A;
+      --shadow-gold:     0 10px 30px rgba(22, 121, 90, 0.32);
+      --border-soft:     rgba(22, 121, 90, 0.26);
+    }
+
+    [data-theme="sapphire"] {
+      --bg-primary:      #F4F7FC;
+      --bg-secondary:    #EAEFF9;
+      --bg-card:         #FFFFFF;
+      --beige:           #D8E2F4;
+      --gold:            #2954D6;
+      --gold-dark:       #1B3A9E;
+      --gold-light:      #C2D3FA;
+      --accent-soft:     rgba(41, 84, 214, 0.11);
+      --text-dark:       #101A36;
+      --text-medium:     #3A486B;
+      --text-light:      #6B7A9E;
+      --nav-bg:          rgba(244, 247, 252, 0.92);
+      --nav-scrolled-bg: rgba(255, 255, 255, 0.97);
+      --hero-bg:         radial-gradient(circle at 80% 20%, rgba(194, 211, 250, 0.55) 0%, transparent 52%),
+                         radial-gradient(circle at 12% 85%, rgba(41, 84, 214, 0.12) 0%, transparent 45%),
+                         linear-gradient(135deg, #F4F7FC 0%, #EAF0FA 50%, #DEE7F8 100%);
+      --hero-glow-color: rgba(41, 84, 214, 0.16);
+      --footer-bg:       #0D152E;
+      --shadow-gold:     0 10px 30px rgba(41, 84, 214, 0.32);
+      --border-soft:     rgba(41, 84, 214, 0.25);
+    }
+
+    [data-theme="rosewood"] {
+      --bg-primary:      #FDF6F8;
+      --bg-secondary:    #F8EBEF;
+      --bg-card:         #FFFFFF;
+      --beige:           #F0D8E0;
+      --gold:            #B84467;
+      --gold-dark:       #8C2B49;
+      --gold-light:      #F2C4D2;
+      --accent-soft:     rgba(184, 68, 103, 0.11);
+      --text-dark:       #2C121B;
+      --text-medium:     #5E3845;
+      --text-light:      #8F6875;
+      --nav-bg:          rgba(253, 246, 248, 0.92);
+      --nav-scrolled-bg: rgba(255, 255, 255, 0.97);
+      --hero-bg:         radial-gradient(circle at 80% 20%, rgba(242, 196, 210, 0.55) 0%, transparent 52%),
+                         radial-gradient(circle at 12% 85%, rgba(184, 68, 103, 0.12) 0%, transparent 45%),
+                         linear-gradient(135deg, #FDF6F8 0%, #F9ECF0 50%, #F4DFE6 100%);
+      --hero-glow-color: rgba(184, 68, 103, 0.16);
+      --footer-bg:       #260F17;
+      --shadow-gold:     0 10px 30px rgba(184, 68, 103, 0.32);
+      --border-soft:     rgba(184, 68, 103, 0.26);
+    }
+
+    [data-theme="terracotta"] {
+      --bg-primary:      #FDF7F2;
+      --bg-secondary:    #F7ECE3;
+      --bg-card:         #FFFFFF;
+      --beige:           #EEDACD;
+      --gold:            #C8562E;
+      --gold-dark:       #983A19;
+      --gold-light:      #F4C8B4;
+      --accent-soft:     rgba(200, 86, 46, 0.11);
+      --text-dark:       #2B160E;
+      --text-medium:     #5E3E32;
+      --text-light:      #8D6D60;
+      --nav-bg:          rgba(253, 247, 242, 0.92);
+      --nav-scrolled-bg: rgba(255, 255, 255, 0.97);
+      --hero-bg:         radial-gradient(circle at 80% 20%, rgba(244, 200, 180, 0.58) 0%, transparent 52%),
+                         radial-gradient(circle at 12% 85%, rgba(200, 86, 46, 0.13) 0%, transparent 45%),
+                         linear-gradient(135deg, #FDF7F2 0%, #F8ECE3 50%, #F3E0D2 100%);
+      --hero-glow-color: rgba(200, 86, 46, 0.16);
+      --footer-bg:       #24120B;
+      --shadow-gold:     0 10px 30px rgba(200, 86, 46, 0.32);
+      --border-soft:     rgba(200, 86, 46, 0.26);
+    }
+
+    [data-theme="amethyst"] {
+      --bg-primary:      #F8F5FC;
+      --bg-secondary:    #EFE9F8;
+      --bg-card:         #FFFFFF;
+      --beige:           #E2D7F3;
+      --gold:            #6F3BC2;
+      --gold-dark:       #4F2396;
+      --gold-light:      #D5C0F7;
+      --accent-soft:     rgba(111, 59, 194, 0.11);
+      --text-dark:       #1E1033;
+      --text-medium:     #4A3966;
+      --text-light:      #7B6B96;
+      --nav-bg:          rgba(248, 245, 252, 0.92);
+      --nav-scrolled-bg: rgba(255, 255, 255, 0.97);
+      --hero-bg:         radial-gradient(circle at 80% 20%, rgba(213, 192, 247, 0.55) 0%, transparent 52%),
+                         radial-gradient(circle at 12% 85%, rgba(111, 59, 194, 0.13) 0%, transparent 45%),
+                         linear-gradient(135deg, #F8F5FC 0%, #F0EAF9 50%, #E7DDF7 100%);
+      --hero-glow-color: rgba(111, 59, 194, 0.16);
+      --footer-bg:       #180C2B;
+      --shadow-gold:     0 10px 30px rgba(111, 59, 194, 0.32);
+      --border-soft:     rgba(111, 59, 194, 0.26);
+    }
+
+    [data-theme="obsidian"] {
+      --bg-primary:      #111015;
+      --bg-secondary:    #181620;
+      --bg-card:         #1F1D29;
+      --beige:           #2C2938;
+      --gold:            #E2B857;
+      --gold-dark:       #C59632;
+      --gold-light:      #4B3E22;
+      --accent-soft:     rgba(226, 184, 87, 0.14);
+      --text-dark:       #F7F3EA;
+      --text-medium:     #CFC8BA;
+      --text-light:      #968E80;
+      --nav-bg:          rgba(17, 16, 21, 0.92);
+      --nav-scrolled-bg: rgba(24, 22, 32, 0.97);
+      --hero-bg:         radial-gradient(circle at 80% 20%, rgba(226, 184, 87, 0.18) 0%, transparent 52%),
+                         radial-gradient(circle at 12% 85%, rgba(168, 124, 255, 0.12) 0%, transparent 45%),
+                         linear-gradient(135deg, #111015 0%, #17151F 50%, #1E1B28 100%);
+      --hero-glow-color: rgba(226, 184, 87, 0.16);
+      --footer-bg:       #0A090D;
+      --shadow-subtle:   0 8px 28px rgba(0, 0, 0, 0.35);
+      --shadow-hover:    0 18px 45px rgba(0, 0, 0, 0.55);
+      --shadow-gold:     0 10px 30px rgba(226, 184, 87, 0.28);
+      --border-soft:     rgba(226, 184, 87, 0.28);
+    }
+
+    /* ============================================================
+       TOP DEMO MODEL & COLOR OPTIONS BAR
+    ============================================================ */
+    #demoColorBar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1150;
+      height: 44px;
+      background: #141118;
+      color: #F8F5EE;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.4rem;
+      gap: 1rem;
+      font-family: 'Jost', sans-serif;
+    }
+    .demo-bar-left {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      flex-shrink: 0;
+    }
+    .demo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .22rem .72rem;
+      border-radius: 50px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #FFF;
+      font-size: .65rem;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+    .demo-live-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #FFF;
+      animation: pulseLive 2s infinite;
+    }
+    .demo-bar-label {
+      font-size: .72rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+      white-space: nowrap;
+    }
+    .color-swatches-wrap {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 2px 0;
+    }
+    .color-swatches-wrap::-webkit-scrollbar { display: none; }
+    .color-swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .28rem .72rem .28rem .38rem;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.85);
+      font-size: .7rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+      white-space: nowrap;
+      transition: all 0.25s ease;
+    }
+    .color-swatch-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.4);
+      transform: translateY(-1px);
+    }
+    .color-swatch-btn.active {
+      background: rgba(255, 255, 255, 0.96);
+      color: #141118;
+      border-color: #FFF;
+      font-weight: 600;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+    }
+    .swatch-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.25);
+    }
+    .color-swatch-btn.active .swatch-dot {
+      border-color: rgba(20, 17, 24, 0.35);
+    }
+
+    /* Theme Toast Notification */
+    #themeToast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 1200;
+      background: var(--bg-card);
+      color: var(--text-dark);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--gold);
+      padding: .75rem 1.25rem;
+      border-radius: 14px;
+      box-shadow: var(--shadow-hover);
+      font-size: .84rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    #themeToast.show {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* ============================================================
@@ -231,18 +517,19 @@
     ============================================================ */
     #navbar {
       position: fixed;
-      top: 0; left: 0; right: 0;
+      top: 44px; left: 0; right: 0;
       z-index: 1000;
-      padding: 1.25rem 0;
+      padding: 1.05rem 0;
       transition: all var(--transition);
-      background: rgba(250, 248, 245, 0.92);
+      background: var(--nav-bg);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-soft);
     }
     #navbar.scrolled {
-      background: rgba(255, 255, 255, 0.97);
-      box-shadow: 0 2px 25px var(--shadow-subtle);
-      padding: .85rem 0;
+      background: var(--nav-scrolled-bg);
+      box-shadow: var(--shadow-subtle);
+      padding: .78rem 0;
     }
     .nav-inner {
       display: flex;
@@ -629,10 +916,9 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      background: radial-gradient(circle at 80% 20%, rgba(235, 217, 184, 0.45) 0%, transparent 50%),
-                  linear-gradient(135deg, #FAF7F2 0%, #F5EFEB 50%, #EFE5D9 100%);
-      padding-top: 7rem;
-      padding-bottom: 2.2rem;
+      background: var(--hero-bg);
+      padding-top: 9.2rem;
+      padding-bottom: 2.5rem;
     }
 
     /* Ambient background glow */
@@ -640,7 +926,7 @@
       position: absolute;
       width: 550px; height: 550px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(197, 160, 89, 0.15) 0%, transparent 70%);
+      background: radial-gradient(circle, var(--hero-glow-color) 0%, transparent 70%);
       top: 10%; right: 10%;
       pointer-events: none;
     }
@@ -1785,8 +2071,8 @@
        10. FOOTER
     ============================================================ */
     footer {
-      background: var(--text-dark);
-      color: rgba(255, 255, 255, 0.7);
+      background: var(--footer-bg);
+      color: rgba(255, 255, 255, 0.72);
       padding: 5.5rem 0 0;
     }
     .footer-top {
@@ -1859,6 +2145,238 @@
     .footer-bottom a { color: var(--gold); }
 
     /* ============================================================
+       4B. CURATED PACKAGES
+    ============================================================ */
+    #packages {
+      padding: 7.5rem 0;
+      background: var(--bg-primary);
+      position: relative;
+    }
+    .packages-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      align-items: stretch;
+    }
+    .package-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-card);
+      padding: 2.6rem 2.2rem;
+      box-shadow: var(--shadow-subtle);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: all var(--transition);
+      overflow: hidden;
+    }
+    .package-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold-light), var(--gold), var(--gold-dark));
+      opacity: 0.65;
+      transition: opacity var(--transition);
+    }
+    .package-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--gold);
+    }
+    .package-card:hover::before { opacity: 1; }
+    .package-card.featured {
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 18px 48px var(--accent-soft);
+      transform: translateY(-6px);
+    }
+    .package-card.featured::before {
+      height: 6px;
+      opacity: 1;
+    }
+    .pkg-badge {
+      position: absolute;
+      top: 1.4rem;
+      right: 1.4rem;
+      padding: .3rem .85rem;
+      border-radius: 50px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #FFF;
+      font-size: .66rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .pkg-tier {
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .5rem;
+    }
+    .pkg-name {
+      font-size: 1.85rem;
+      margin-bottom: .4rem;
+    }
+    .pkg-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: .5rem;
+      margin: 1rem 0 1.2rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--beige);
+    }
+    .pkg-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1;
+    }
+    .pkg-price-sub {
+      font-size: .8rem;
+      color: var(--text-light);
+    }
+    .pkg-features {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      margin-bottom: 2rem;
+      flex: 1;
+    }
+    .pkg-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: .65rem;
+      font-size: .9rem;
+      color: var(--text-medium);
+    }
+    .pkg-features li span.chk {
+      color: var(--gold);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .pkg-btn {
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* Portfolio Category Filter Bar */
+    .portfolio-filters {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: .65rem;
+      margin: 2rem 0 2.5rem;
+    }
+    .pf-filter-btn {
+      padding: .55rem 1.35rem;
+      border-radius: 50px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-medium);
+      font-size: .82rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+      transition: all 0.28s ease;
+    }
+    .pf-filter-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-dark);
+      transform: translateY(-2px);
+    }
+    .pf-filter-btn.active {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #FFF;
+      border-color: transparent;
+      box-shadow: 0 6px 18px var(--accent-soft);
+    }
+    .portfolio-item.is-hidden {
+      display: none;
+    }
+
+    /* 4-Step Planning Journey Strip */
+    .process-strip {
+      margin-top: 4.5rem;
+      padding-top: 3.5rem;
+      border-top: 1px solid var(--border-soft);
+    }
+    .process-title {
+      text-align: center;
+      font-size: 1.9rem;
+      margin-bottom: 2.2rem;
+    }
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+    .process-step {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 1.6rem 1.4rem;
+      position: relative;
+      transition: all var(--transition);
+    }
+    .process-step:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+      box-shadow: var(--shadow-subtle);
+    }
+    .process-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--gold-dark);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: .9rem;
+    }
+    [data-theme="obsidian"] .process-num { color: var(--gold); }
+    .process-step h4 {
+      font-size: 1.25rem;
+      margin-bottom: .4rem;
+    }
+    .process-step p {
+      font-size: .84rem;
+      line-height: 1.6;
+    }
+
+    /* Obsidian Dark Mode Contrast Polish */
+    [data-theme="obsidian"] .btn-outline {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--gold);
+    }
+    [data-theme="obsidian"] .hero-float-top,
+    [data-theme="obsidian"] .hero-brand-pill {
+      background: rgba(31, 29, 41, 0.88);
+      color: var(--text-dark);
+    }
+    [data-theme="obsidian"] .nav-dropdown-menu,
+    [data-theme="obsidian"] .mobile-menu {
+      background: var(--bg-card);
+      border-color: var(--border-soft);
+    }
+    [data-theme="obsidian"] .form-group input,
+    [data-theme="obsidian"] .form-group select,
+    [data-theme="obsidian"] .form-group textarea {
+      background: var(--bg-primary);
+      color: var(--text-dark);
+      border-color: var(--border-soft);
+    }
+
+    /* ============================================================
        RESPONSIVE BREAKPOINTS
     ============================================================ */
     @media (max-width: 1024px) {
@@ -1872,6 +2390,9 @@
       .about-grid { grid-template-columns: 1fr; gap: 4rem; }
       .about-visual { margin: 0 auto; }
       .blog-grid { grid-template-columns: repeat(2, 1fr); }
+      .packages-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+      .package-card.featured { transform: none; }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 992px) {
       .nav-links { display: none; }
@@ -1903,6 +2424,9 @@
       .blog-modal-footer { padding: 1.5rem; flex-direction: column; align-items: stretch; text-align: center; }
       .bm-author-box { justify-content: center; }
       .blog-modal-footer .btn-gold { width: 100%; }
+      #demoColorBar { padding: 0 .8rem; gap: .6rem; }
+      .demo-bar-label { display: none; }
+      .process-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 576px) {
       .hero-title { font-size: 2.8rem; }
@@ -1916,6 +2440,50 @@
   </style>
 </head>
 <body>
+
+  <!-- TOP DEMO MODEL & COLOR OPTIONS BAR -->
+  <div id="demoColorBar" role="region" aria-label="Demo Theme Color Options">
+    <div class="demo-bar-left">
+      <span class="demo-badge"><span class="demo-live-dot"></span> Live Demo Model</span>
+      <span class="demo-bar-label">Color Options:</span>
+    </div>
+    <div class="color-swatches-wrap" id="colorSwatches">
+      <button type="button" class="color-swatch-btn active" data-theme-set="champagne" data-label="Champagne Gold">
+        <span class="swatch-dot" style="background: linear-gradient(135deg, #C5A059, #FAF8F5);"></span>
+        Champagne
+      </button>
+      <button type="button" class="color-swatch-btn" data-theme-set="emerald" data-label="Royal Emerald">
+        <span class="swatch-dot" style="background: linear-gradient(135deg, #16795A, #BCE3D3);"></span>
+        Emerald
+      </button>
+      <button type="button" class="color-swatch-btn" data-theme-set="sapphire" data-label="Midnight Sapphire">
+        <span class="swatch-dot" style="background: linear-gradient(135deg, #2954D6, #C2D3FA);"></span>
+        Sapphire
+      </button>
+      <button type="button" class="color-swatch-btn" data-theme-set="rosewood" data-label="Rosewood Blush">
+        <span class="swatch-dot" style="background: linear-gradient(135deg, #B84467, #F2C4D2);"></span>
+        Rosewood
+      </button>
+      <button type="button" class="color-swatch-btn" data-theme-set="terracotta" data-label="Terracotta Sunset">
+        <span class="swatch-dot" style="background: linear-gradient(135deg, #C8562E, #F4C8B4);"></span>
+        Terracotta
+      </button>
+      <button type="button" class="color-swatch-btn" data-theme-set="amethyst" data-label="Royal Amethyst">
+        <span class="swatch-dot" style="background: linear-gradient(135deg, #6F3BC2, #D5C0F7);"></span>
+        Amethyst
+      </button>
+      <button type="button" class="color-swatch-btn" data-theme-set="obsidian" data-label="Obsidian Gala (Dark)">
+        <span class="swatch-dot" style="background: linear-gradient(135deg, #E2B857, #111015);"></span>
+        Obsidian Dark
+      </button>
+    </div>
+  </div>
+
+  <!-- THEME SWITCH TOAST -->
+  <div id="themeToast" role="status" aria-live="polite">
+    <span>✦</span>
+    <span id="themeToastText">Theme updated</span>
+  </div>
 
   <!-- MOBILE MENU OVERLAY -->
   <div class="mobile-overlay" id="mobileOverlay"></div>
@@ -1954,6 +2522,7 @@
         <a href="service-detail.html?service=private" class="mobile-nav-sublink">✨ Private Parties</a>
       </div>
 
+      <a href="#packages" class="mobile-nav-link">Packages</a>
       <a href="#portfolio" class="mobile-nav-link">Portfolio</a>
       <a href="#why" class="mobile-nav-link">Why Evara</a>
       <a href="#testimonials" class="mobile-nav-link">Testimonials</a>
@@ -2071,6 +2640,7 @@
             </div>
           </li>
 
+          <li><a href="#packages">Packages</a></li>
           <li><a href="#portfolio">Portfolio</a></li>
           <li><a href="blog-detail.html">Blog</a></li>
           <li><a href="#testimonials">Testimonials</a></li>
@@ -2295,6 +2865,76 @@
       </div>
     </section>
 
+    <!-- ===================== 4B. CURATED PACKAGES ===================== -->
+    <section id="packages">
+      <div class="container">
+        <div class="packages-header">
+          <span class="section-tag fade-up">Demo Packages</span>
+          <h2 class="section-heading fade-up delay-1">Curated Celebration Packages</h2>
+          <div class="gold-divider cx fade-up delay-2"></div>
+          <p class="fade-up delay-3" style="max-width: 560px; margin: 0 auto;">Explore our signature demo tiers designed for intimate gatherings, milestone soirées, and grand luxury productions.</p>
+        </div>
+
+        <div class="packages-grid">
+          <!-- Package 1 -->
+          <div class="package-card fade-up">
+            <span class="pkg-tier">Tier 01 · Intimate</span>
+            <h3 class="pkg-name">Intimate Soirée</h3>
+            <p style="font-size:.88rem;">Ideal for engagements, milestone birthdays, and boutique terrace dinners up to 80 guests.</p>
+            <div class="pkg-price-row">
+              <span class="pkg-price">₹1.2L</span>
+              <span class="pkg-price-sub">starting package</span>
+            </div>
+            <ul class="pkg-features">
+              <li><span class="chk">✦</span> Bespoke floral &amp; candlelit table styling</li>
+              <li><span class="chk">✦</span> Custom welcome signage &amp; photo corner</li>
+              <li><span class="chk">✦</span> Curated ambient lighting &amp; acoustic music</li>
+              <li><span class="chk">✦</span> Dedicated 2-member on-site coordination team</li>
+            </ul>
+            <a href="#contact" class="btn-outline pkg-btn" data-select-pkg="Intimate Soirée (₹1.2L+)">Select Intimate Tier →</a>
+          </div>
+
+          <!-- Package 2 (Featured) -->
+          <div class="package-card featured fade-up delay-1">
+            <span class="pkg-badge">Most Popular</span>
+            <span class="pkg-tier">Tier 02 · Signature</span>
+            <h3 class="pkg-name">Signature Celebration</h3>
+            <p style="font-size:.88rem;">Complete end-to-end design, vendor curation, and hospitality for 100–250 guests.</p>
+            <div class="pkg-price-row">
+              <span class="pkg-price">₹3.5L</span>
+              <span class="pkg-price-sub">starting package</span>
+            </div>
+            <ul class="pkg-features">
+              <li><span class="chk">✦</span> Full 3D moodboard, stage &amp; floral architecture</li>
+              <li><span class="chk">✦</span> Venue scouting, catering &amp; photography management</li>
+              <li><span class="chk">✦</span> Live DJ, entertainment &amp; guest hospitality desk</li>
+              <li><span class="chk">✦</span> Dedicated 5-member production &amp; styling crew</li>
+            </ul>
+            <a href="#contact" class="btn-gold pkg-btn" data-select-pkg="Signature Celebration (₹3.5L+)">Select Signature Tier →</a>
+          </div>
+
+          <!-- Package 3 -->
+          <div class="package-card fade-up delay-2">
+            <span class="pkg-tier">Tier 03 · Royal</span>
+            <h3 class="pkg-name">Royal Grandeur</h3>
+            <p style="font-size:.88rem;">Multi-day destination weddings &amp; grand corporate galas for 300–800+ guests.</p>
+            <div class="pkg-price-row">
+              <span class="pkg-price">₹8.0L</span>
+              <span class="pkg-price-sub">starting package</span>
+            </div>
+            <ul class="pkg-features">
+              <li><span class="chk">✦</span> Multi-day thematic production &amp; luxury sets</li>
+              <li><span class="chk">✦</span> Celebrity artists, live bands &amp; AV concert rig</li>
+              <li><span class="chk">✦</span> VIP concierge, airport transfers &amp; RSVP portal</li>
+              <li><span class="chk">✦</span> 12+ specialist planners &amp; backstage directors</li>
+            </ul>
+            <a href="#contact" class="btn-outline pkg-btn" data-select-pkg="Royal Grandeur (₹8.0L+)">Select Royal Tier →</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
     <!-- ===================== 5. BLOG & JOURNAL SECTION ===================== -->
     <section id="blog">
       <div class="container">
@@ -2373,9 +3013,17 @@
           <p class="fade-up delay-3" style="max-width: 500px; margin: 0 auto;">A glimpse into the worlds we have created — each event a unique masterpiece.</p>
         </div>
 
+        <div class="portfolio-filters fade-up delay-2" id="portfolioFilters">
+          <button type="button" class="pf-filter-btn active" data-filter="all">All Celebrations</button>
+          <button type="button" class="pf-filter-btn" data-filter="wedding">Weddings</button>
+          <button type="button" class="pf-filter-btn" data-filter="birthday">Birthdays</button>
+          <button type="button" class="pf-filter-btn" data-filter="corporate">Corporate</button>
+          <button type="button" class="pf-filter-btn" data-filter="private">Private &amp; Romance</button>
+        </div>
+
         <div class="portfolio-grid fade-in delay-2">
           <!-- Item 1: Wedding -->
-          <div class="portfolio-item">
+          <div class="portfolio-item" data-category="wedding">
             <img 
               src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" 
               alt="Grand Wedding Reception Decor" 
@@ -2390,7 +3038,7 @@
           </div>
 
           <!-- Item 2: Birthday -->
-          <div class="portfolio-item">
+          <div class="portfolio-item" data-category="birthday">
             <img 
               src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80" 
               alt="Milestone Birthday Celebration Setup" 
@@ -2405,7 +3053,7 @@
           </div>
 
           <!-- Item 3: Corporate -->
-          <div class="portfolio-item">
+          <div class="portfolio-item" data-category="corporate">
             <img 
               src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80" 
               alt="Corporate Gala and Conference" 
@@ -2420,7 +3068,7 @@
           </div>
 
           <!-- Item 4: Stage Setup -->
-          <div class="portfolio-item">
+          <div class="portfolio-item" data-category="corporate">
             <img 
               src="https://images.unsplash.com/photo-1478147427282-58a87a120781?auto=format&fit=crop&w=800&q=80" 
               alt="Grand Stage Lighting & Production" 
@@ -2435,7 +3083,7 @@
           </div>
 
           <!-- Item 5: Floral Design -->
-          <div class="portfolio-item">
+          <div class="portfolio-item" data-category="wedding">
             <img 
               src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=800&q=80" 
               alt="Artisan Floral Arrangements" 
@@ -2450,7 +3098,7 @@
           </div>
 
           <!-- Item 6: Engagement -->
-          <div class="portfolio-item">
+          <div class="portfolio-item" data-category="private">
             <img 
               src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80" 
               alt="Romantic Engagement Ceremony" 
@@ -2465,7 +3113,7 @@
           </div>
 
           <!-- Item 7: Fine Dining Gala -->
-          <div class="portfolio-item">
+          <div class="portfolio-item" data-category="corporate">
             <img 
               src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=800&q=80" 
               alt="Gala Fine Dining Setup" 
@@ -2480,7 +3128,7 @@
           </div>
 
           <!-- Item 8: Private Party -->
-          <div class="portfolio-item">
+          <div class="portfolio-item" data-category="birthday">
             <img 
               src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80" 
               alt="Private Luxury Party" 
@@ -2495,7 +3143,7 @@
           </div>
 
           <!-- Item 9: Anniversary -->
-          <div class="portfolio-item">
+          <div class="portfolio-item" data-category="private">
             <img 
               src="https://images.unsplash.com/photo-1519225429955-4a5598d9e6eb?auto=format&fit=crop&w=800&q=80" 
               alt="Anniversary Candlelit Celebration" 
@@ -2545,6 +3193,33 @@
             <div class="why-icon">🕊️</div>
             <h3>Stress-Free Execution</h3>
             <p>Your only role on the day is to celebrate. We handle every moving part, leaving you free to be fully present in every moment.</p>
+          </div>
+        </div>
+
+        <!-- 4-Step Planning Journey -->
+        <div class="process-strip fade-up">
+          <h3 class="process-title">How We Bring Your Celebration to Life</h3>
+          <div class="process-grid">
+            <div class="process-step">
+              <div class="process-num">01</div>
+              <h4>Vision &amp; Moodboard</h4>
+              <p>We listen to your story, palette preferences, and guest flow to craft a custom visual concept.</p>
+            </div>
+            <div class="process-step">
+              <div class="process-num">02</div>
+              <h4>Venue &amp; Curation</h4>
+              <p>Shortlisting venues, florists, caterers, and entertainment tailored to your budget and style.</p>
+            </div>
+            <div class="process-step">
+              <div class="process-num">03</div>
+              <h4>Bespoke Styling</h4>
+              <p>Detailed floorplans, lighting plots, floral prototypes, and timeline rehearsals.</p>
+            </div>
+            <div class="process-step">
+              <div class="process-num">04</div>
+              <h4>Flawless Execution</h4>
+              <p>On-site directors manage every cue seamlessly so you enjoy every moment stress-free.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -2752,7 +3427,8 @@
             <li><a href="#about">About Us</a></li>
             <li><a href="#services">Our Services</a></li>
             <li><a href="#blog">Blog &amp; Journal</a></li>
-            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#packages">Packages</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
             <li><a href="#testimonials">Testimonials</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
@@ -2955,6 +3631,81 @@
       });
     }
 
+    /* ——— TOP COLOR THEME SWITCHER (LIVE DEMO) ——— */
+    const swatchBtns = document.querySelectorAll('.color-swatch-btn[data-theme-set]');
+    const themeToast = document.getElementById('themeToast');
+    const themeToastText = document.getElementById('themeToastText');
+    let toastTimer = null;
+
+    function applyDemoTheme(themeName, label, showNotice = true) {
+      if (themeName === 'champagne') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', themeName);
+      }
+      swatchBtns.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.themeSet === themeName);
+      });
+      try { localStorage.setItem('evaraDemoTheme', themeName); } catch (_) {}
+      try { window.name = 'EVARA_THEME:' + themeName; } catch (_) {}
+
+      if (showNotice && themeToast && themeToastText) {
+        themeToastText.textContent = `Switched to ${label} Palette`;
+        themeToast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => themeToast.classList.remove('show'), 2200);
+      }
+    }
+
+    swatchBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyDemoTheme(btn.dataset.themeSet, btn.dataset.label, true);
+      });
+    });
+
+    try {
+      let savedTheme = localStorage.getItem('evaraDemoTheme');
+      if (!savedTheme && window.name && window.name.indexOf('EVARA_THEME:') === 0) {
+        savedTheme = window.name.slice(12);
+      }
+      if (savedTheme) {
+        const matchBtn = document.querySelector(`.color-swatch-btn[data-theme-set="${savedTheme}"]`);
+        if (matchBtn) applyDemoTheme(savedTheme, matchBtn.dataset.label, false);
+      }
+    } catch (_) {}
+
+    /* ——— PORTFOLIO CATEGORY FILTER ——— */
+    const pfFilterBtns = document.querySelectorAll('.pf-filter-btn[data-filter]');
+    const pfItems = document.querySelectorAll('.portfolio-item[data-category]');
+
+    pfFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        pfFilterBtns.forEach(b => b.classList.toggle('active', b === btn));
+        pfItems.forEach(item => {
+          const match = filter === 'all' || item.dataset.category === filter;
+          item.classList.toggle('is-hidden', !match);
+        });
+      });
+    });
+
+    /* ——— PACKAGE SELECTION PRE-FILL ——— */
+    function prefillContact(messageText, eventTypeGuess) {
+      const msgEl = document.getElementById('message');
+      const selEl = document.getElementById('eventType');
+      if (msgEl) msgEl.value = messageText;
+      if (selEl && eventTypeGuess) {
+        const opt = Array.from(selEl.options).find(o => o.text.toLowerCase().includes(eventTypeGuess.toLowerCase()));
+        if (opt) selEl.value = opt.value;
+      }
+    }
+
+    document.querySelectorAll('[data-select-pkg]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        prefillContact(`Hi Evara Team! I would like to enquire about the ${btn.dataset.selectPkg} package.`, '');
+      });
+    });
+
     /* ——— SMOOTH SCROLL FOR ANCHORS ——— */
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function (e) {
@@ -2963,7 +3714,8 @@
         const target = document.querySelector(href);
         if (target) {
           e.preventDefault();
-          const offset = navbar ? navbar.offsetHeight : 75;
+          const demoBar = document.getElementById('demoColorBar');
+          const offset = (navbar ? navbar.offsetHeight : 75) + (demoBar ? demoBar.offsetHeight : 0);
           window.scrollTo({
             top: target.getBoundingClientRect().top + window.scrollY - offset,
             behavior: 'smooth'
